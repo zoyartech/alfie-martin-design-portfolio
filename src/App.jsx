@@ -10,7 +10,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 
-import Home from './pages/Home';
+import HomeEditorial from './pages/HomeEditorial';
 import About from './pages/About';
 import CaseStudies from './pages/CaseStudies';
 import Writing from './pages/Writing';
@@ -78,6 +78,8 @@ import CaseStudyWrapper from './components/caseStudies/CaseStudyWrapper';
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
   const location = useLocation();
+  // The editorial homepage brings its own header and footer.
+  const isEditorialHome = location.pathname === '/Home';
 
   // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
@@ -102,8 +104,8 @@ const AuthenticatedApp = () => {
   // Render the main app
   return (
     <div className="flex flex-col min-h-screen">
-      <ScrollProgress />
-      <GlobalNav />
+      {!isEditorialHome && <ScrollProgress />}
+      {!isEditorialHome && <GlobalNav />}
       
       <AnimatePresence mode="wait">
         <motion.div
@@ -143,7 +145,7 @@ const AuthenticatedApp = () => {
 
           <Routes location={location} key={location.pathname}>
         <Route path="/" element={<Navigate to="/Home" replace />} />
-      <Route path="/Home" element={<Home />} />
+      <Route path="/Home" element={<HomeEditorial />} />
       <Route path="/About" element={<About />} />
       <Route path="/CaseStudies" element={<CaseStudies />} />
       <Route path="/Writing" element={<Writing />} />
@@ -206,7 +208,7 @@ const AuthenticatedApp = () => {
       <Route path="/DesignSystemsAIGovernance" element={<CaseStudyWrapper pageName="DesignSystemsAIGovernance"><DesignSystemsAIGovernance /></CaseStudyWrapper>} />
       <Route path="*" element={<PageNotFound />} />
           </Routes>
-          <GlobalFooter />
+          {!isEditorialHome && <GlobalFooter />}
         </motion.div>
       </AnimatePresence>
     </div>
