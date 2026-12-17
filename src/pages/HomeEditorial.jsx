@@ -12,6 +12,8 @@ import "./home-editorial.css";
 
 const BLOG_URL = "https://medium.com/@alfieaiproductdesign";
 const EMAIL = "alfie@imalfie.com";
+// Same photo the live homepage hero uses.
+const HERO_IMAGE = "https://media.base44.com/images/public/6974e154f708f4918a2b8d02/ef48a5e97_uuidF718ABC3-FB11-4E3A-B13F-479A507CD62Bcode001library1type1mode1loctruecaptrue.jpeg";
 
 const NAV = [
   { label: "work", to: createPageUrl("CaseStudies") },
@@ -146,6 +148,7 @@ function Header() {
   const time = useNycTime();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [overHero, setOverHero] = useState(true);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -153,10 +156,13 @@ function Header() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
+      const heroH = document.querySelector(".ae-hero")?.offsetHeight || 0;
+      setOverHero(y < heroH - 64);
       setHidden(y > 160 && y > last);
       last = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -178,7 +184,7 @@ function Header() {
 
   return (
     <>
-      <header className={`ae-header ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
+      <header className={`ae-header ${overHero && !open ? "is-over-hero" : scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
         <Link to={createPageUrl("Home")} className="ae-wordmark">alfie martin</Link>
         <span className="ae-clock" aria-label="Local time in New York">new york {time}</span>
         <nav className="ae-nav" aria-label="Main">
@@ -208,7 +214,117 @@ function Header() {
   );
 }
 
+// Hero carried over from the current alfiealfie.com homepage: a blurred photo,
+// a square lens that follows the cursor and shows it sharp, and the name set
+// large at the bottom. Hovering the name turns the lens into a smaller circle.
 function Hero() {
+  const heroRef = useRef(null);
+  const sharpRef = useRef(null);
+  const ringRef = useRef(null);
+  const target = useRef({ x: -1000, y: -1000, inside: false, onName: false });
+  const kickRef = useRef(() => {});
+  const [inside, setInside] = useState(false);
+  const [onName, setOnName] = useState(false);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    const sharp = sharpRef.current;
+    const ring = ringRef.current;
+    if (!hero || !sharp || !ring) return;
+    const reduce = prefersReducedMotion();
+    // The lens and its outline ease separately, so the outline trails a touch.
+    let x = -1000, y = -1000, rx = -1000, ry = -1000, size = 0, rsize = 0, raf = 0;
+
+    const draw = () => {
+      sharp.style.clipPath = `polygon(${x - size}px ${y - size}px, ${x + size}px ${y - size}px, ${x + size}px ${y + size}px, ${x - size}px ${y + size}px)`;
+      ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
+      ring.style.width = ring.style.height = `${rsize * 2}px`;
+    };
+    const loop = () => {
+      const t = target.current;
+      const goal = t.inside ? (t.onName ? 100 : 180) : 0;
+      const k = reduce ? 1 : 0.22;
+      const kr = reduce ? 1 : 0.15;
+      x += (t.x - x) * k;
+      y += (t.y - y) * k;
+      rx += (t.x - rx) * kr;
+      ry += (t.y - ry) * kr;
+      size += (goal - size) * (reduce ? 1 : 0.16);
+      rsize += (goal - rsize) * (reduce ? 1 : 0.13);
+      draw();
+      const near = (a, b) => Math.abs(a - b) < 0.3;
+      const settled = near(t.x, x) && near(t.y, y) && near(t.x, rx) && near(t.y, ry) && near(goal, size) && near(goal, rsize);
+      raf = settled ? 0 : requestAnimationFrame(loop);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
+    kickRef.current = kick;
+    const local = (e) => {
+      const r = hero.getBoundingClientRect();
+      target.current.x = e.clientX - r.left;
+      target.current.y = e.clientY - r.top;
+    };
+    const onMove = (e) => { local(e); kick(); };
+    const onEnter = (e) => {
+      local(e);
+      if (size < 1) { x = rx = target.current.x; y = ry = target.current.y; }
+      target.current.inside = true;
+      setInside(true);
+      kick();
+    };
+    const onLeave = () => { target.current.inside = false; setInside(false); kick(); };
+
+    hero.addEventListener("mousemove", onMove);
+    hero.addEventListener("mouseenter", onEnter);
+    hero.addEventListener("mouseleave", onLeave);
+    draw();
+    return () => {
+      hero.removeEventListener("mousemove", onMove);
+      hero.removeEventListener("mouseenter", onEnter);
+      hero.removeEventListener("mouseleave", onLeave);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  const nameHover = (v) => () => {
+    target.current.onName = v;
+    setOnName(v);
+    kickRef.current();
+  };
+
+  const photo = HERO_IMAGE ? { backgroundImage: `url("${HERO_IMAGE}")` } : undefined;
+  const photoClass = `ae-hero__photo ${HERO_IMAGE ? "" : "is-placeholder"}`;
+
+  return (
+    <section
+      className="ae-hero"
+      ref={heroRef}
+      aria-labelledby="ae-hero-title"
+    >
+      <div className={`${photoClass} ae-hero__photo--blur`} style={photo} aria-hidden="true" />
+      <div className={`${photoClass} ae-hero__photo--sharp`} style={photo} ref={sharpRef} aria-hidden="true" />
+      <div
+        ref={ringRef}
+        className={`ae-hero__ring ${inside ? "is-on" : ""} ${onName ? "is-round" : ""}`}
+        aria-hidden="true"
+      >
+        <span className="ae-hero__cross" />
+      </div>
+      <div className="ae-hero__name-wrap">
+        <h1
+          id="ae-hero-title"
+          className="ae-hero__name"
+          onMouseEnter={nameHover(true)}
+          onMouseLeave={nameHover(false)}
+        >
+          Alfie Martin
+        </h1>
+      </div>
+    </section>
+  );
+}
+
+// The drifting wall now sits just under the hero as its own band.
+function Wall() {
   const wallRef = useRef(null);
 
   // Rows drift on their own (CSS) and also slide a little with scroll.
@@ -235,31 +351,17 @@ function Hero() {
     <div className="ae-wall__row" data-drift={dir}>
       <div className={`ae-wall__track ${dir < 0 ? "is-reverse" : ""}`} style={{ animationDuration: `${speed}s` }}>
         {[...items, ...items].map((m, i) => (
-          <Media key={i} ratio={m.ratio} kind={m.kind} className="ae-wall__tile" label={`Hero ${m.kind} ${(i % items.length) + 1} placeholder`} />
+          <Media key={i} ratio={m.ratio} kind={m.kind} className="ae-wall__tile" label={`${m.kind} ${(i % items.length) + 1} placeholder`} />
         ))}
       </div>
     </div>
   );
 
   return (
-    <section className="ae-hero" aria-labelledby="ae-hero-title">
-      <div className="ae-hero__meta ae-mono">
-        <span>(portfolio, 2026)</span>
-        <span className="ae-hide-sm">designer, artist, art director</span>
-        <a href="#ae-about" className="ae-hero__scroll">scroll &darr;</a>
-      </div>
-
-      <h1 id="ae-hero-title" className="ae-hero__title">
-        <span className="ae-line"><span style={{ animationDelay: "120ms" }}>images, interfaces</span></span>
-        <span className="ae-line"><span style={{ animationDelay: "240ms" }}>and the <em className="ae-marker ae-marker--auto">systems</em></span></span>
-        <span className="ae-line"><span style={{ animationDelay: "360ms" }}>under them.</span></span>
-      </h1>
-
-      <div className="ae-wall" ref={wallRef} aria-hidden="true">
-        {row(WALL_TOP, -1, 70)}
-        {row(WALL_BOTTOM, 1, 85)}
-      </div>
-    </section>
+    <div className="ae-wall" ref={wallRef} aria-hidden="true">
+      {row(WALL_TOP, -1, 70)}
+      {row(WALL_BOTTOM, 1, 85)}
+    </div>
   );
 }
 
@@ -539,6 +641,7 @@ export default function HomeEditorial() {
       <Header />
       <main>
         <Hero />
+        <Wall />
         <About />
         <Work />
         <Disciplines />
