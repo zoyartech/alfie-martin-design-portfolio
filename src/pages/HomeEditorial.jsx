@@ -17,7 +17,7 @@ const HERO_IMAGE = "/images/hero-float.jpg";
 
 const NAV = [
   { label: "work", to: createPageUrl("CaseStudies") },
-  { label: "visuals", to: createPageUrl("MultiMedia") },
+  { label: "works", to: createPageUrl("Works") },
   { label: "about", to: createPageUrl("About") },
   { label: "writing", href: BLOG_URL },
   { label: "contact", to: createPageUrl("Contact") },
@@ -69,7 +69,7 @@ const NOTES = [
   { year: "2026", title: "a designer's guide to venture capital", tag: "guide" },
 ];
 
-const prefersReducedMotion = () =>
+export const prefersReducedMotion = () =>
   typeof window !== "undefined" &&
   window.matchMedia &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -99,7 +99,7 @@ function useReveal(options = { threshold: 0.2 }) {
   return [ref, inView];
 }
 
-function useNycTime() {
+export function useNycTime() {
   const [time, setTime] = useState("");
   useEffect(() => {
     const fmt = new Intl.DateTimeFormat("en-US", {
@@ -117,7 +117,7 @@ function useNycTime() {
 
 /* ---------- pieces ---------- */
 
-function Media({ ratio = 1, kind = "image", label, tone, className = "" }) {
+export function Media({ ratio = 1, kind = "image", label, tone, className = "" }) {
   return (
     <div
       className={`ae-media ${className}`}
@@ -130,7 +130,7 @@ function Media({ ratio = 1, kind = "image", label, tone, className = "" }) {
   );
 }
 
-function Reveal({ as: Tag = "div", className = "", delay = 0, children, ...rest }) {
+export function Reveal({ as: Tag = "div", className = "", delay = 0, children, ...rest }) {
   const [ref, inView] = useReveal();
   return (
     <Tag
@@ -144,7 +144,7 @@ function Reveal({ as: Tag = "div", className = "", delay = 0, children, ...rest 
   );
 }
 
-function Header() {
+export function Header() {
   const time = useNycTime();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);

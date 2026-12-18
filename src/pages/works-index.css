@@ -1,0 +1,133 @@
+/* Works index: gallery-white page, four unboxed plates, one-line colophons. */
+
+.aw-page {
+  --paper: #f4f3f0;
+  --line: #d9d7d1;
+  --skel: #e6e4df;
+  --mute: #8a8780;
+  min-height: 100vh;
+}
+.aw-page .ae-header.is-scrolled { background: rgba(244, 243, 240, 0.94); }
+
+.aw-main {
+  padding: clamp(120px, 16vh, 180px) var(--pad) 0;
+}
+
+/* same hairline cut as the hero name */
+.aw-title {
+  margin: 0 0 clamp(72px, 12vh, 140px);
+  font-family: "Lato", var(--sans);
+  font-weight: 300;
+  font-size: clamp(3rem, 9vw, 11rem);
+  line-height: 0.85;
+  letter-spacing: -0.05em;
+}
+
+/* ---------- staggered plates on a 12-column grid ---------- */
+.aw-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: clamp(96px, 18vh, 220px);
+}
+.aw-entry { min-width: 0; }
+.aw-entry--1 { grid-column: 1 / span 7; }
+.aw-entry--2 { grid-column: 9 / span 4; margin-top: clamp(120px, 24vh, 320px); }
+.aw-entry--3 { grid-column: 2 / span 5; }
+.aw-entry--4 { grid-column: 6 / span 7; margin-top: clamp(80px, 14vh, 200px); }
+
+/* a plate is the picture alone: no frame, no fill once real media is in */
+.aw-plate { display: block; }
+
+/* ---------- colophon ---------- */
+.aw-colophon { margin-top: 14px; }
+.aw-colophon__line {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 14px;
+  row-gap: 4px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+.aw-colophon__title { color: var(--ink); }
+.aw-colophon__year { color: var(--mute); font-variant-numeric: tabular-nums; }
+.aw-colophon__medium { color: var(--mute); text-transform: lowercase; }
+
+/* the one interactive detail: a quiet mono trigger for the notes drawer */
+.aw-inspect {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 0 0 1px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: none;
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+.aw-inspect:hover, .aw-inspect:focus-visible, .aw-inspect[aria-expanded="true"] { opacity: 1; }
+.aw-inspect__mark { display: inline-block; width: 0.7em; text-align: center; }
+
+.aw-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s var(--ease);
+}
+.aw-drawer.is-open { grid-template-rows: 1fr; }
+.aw-drawer__inner { overflow: hidden; min-height: 0; }
+.aw-notes {
+  margin: 14px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  line-height: 1.7;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.4s ease 0.1s, transform 0.6s var(--ease);
+}
+.aw-drawer.is-open .aw-notes { opacity: 1; transform: none; }
+.aw-notes__row { display: grid; grid-template-columns: 8.5em 1fr; gap: 12px; }
+.aw-notes dt { color: var(--mute); }
+.aw-notes dd { margin: 0; color: var(--ink); }
+
+/* ---------- footer ---------- */
+.aw-footer {
+  margin: clamp(140px, 22vh, 260px) var(--pad) 0;
+  padding: 14px 0 28px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+
+/* ---------- small screens: one column, stagger kept with indents ---------- */
+@media (max-width: 760px) {
+  .aw-list { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 88px; }
+  .aw-entry--1 { grid-column: 1 / -1; }
+  .aw-entry--2 { grid-column: 2 / -1; margin-top: 0; }
+  .aw-entry--3 { grid-column: 1 / span 5; }
+  .aw-entry--4 { grid-column: 1 / -1; margin-top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-drawer, .aw-notes { transition: none; }
+}
