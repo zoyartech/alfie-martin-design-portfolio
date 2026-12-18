@@ -132,7 +132,8 @@
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
-  background: #000;
+  background: #dcdbd7;
+  color: var(--ink);
   cursor: crosshair;
   display: flex;
   flex-direction: column;
@@ -142,10 +143,22 @@
   position: absolute;
   inset: 0;
   background-size: cover;
-  background-position: center;
+  background-position: center 40%;
   transform: scale(1.1);
 }
-.ae-hero__photo--blur { filter: blur(12px); opacity: 0.8; }
+.ae-hero__photo--blur { filter: blur(12px); }
+/* the photo fades to white at the bottom; ease that into the page colour */
+.ae-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 22%;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(243, 240, 232, 0), var(--paper));
+}
 .ae-hero__photo--sharp { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
 /* stand-in texture when the photo is not available (preview page only) */
 .ae-hero__photo.is-placeholder {
@@ -162,14 +175,14 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(18, 18, 17, 0.45);
   opacity: 0;
   transition: opacity 0.3s ease, border-radius 0.3s ease, background-color 0.3s ease, backdrop-filter 0.3s ease;
 }
 .ae-hero__ring.is-on { opacity: 1; }
-.ae-home .ae-hero__ring.is-round { border-radius: 50%; background: rgba(255, 255, 255, 0.1); backdrop-filter: invert(0.2); }
+.ae-home .ae-hero__ring.is-round { border-radius: 50%; background: rgba(255, 255, 255, 0.18); backdrop-filter: invert(0.15); }
 .ae-hero__cross { position: relative; width: 12px; height: 12px; opacity: 0.8; transition: opacity 0.3s ease, transform 0.3s ease; }
-.ae-hero__cross::before, .ae-hero__cross::after { content: ""; position: absolute; background: #fff; }
+.ae-hero__cross::before, .ae-hero__cross::after { content: ""; position: absolute; background: var(--ink); }
 .ae-hero__cross::before { left: 50%; top: 0; width: 1px; height: 100%; }
 .ae-hero__cross::after { top: 50%; left: 0; height: 1px; width: 100%; }
 .ae-hero__ring.is-round .ae-hero__cross { opacity: 0; transform: scale(0.5); }
@@ -188,21 +201,20 @@
   margin: 0;
   pointer-events: auto;
   cursor: crosshair;
-  color: #fff;
+  color: var(--ink);
   font-family: "Lato", var(--sans);
   font-weight: 300;
   font-size: clamp(3rem, 10vw, 15rem);
   line-height: 0.8;
   letter-spacing: -0.05em;
   white-space: nowrap;
-  filter: drop-shadow(0 10px 8px rgba(0, 0, 0, 0.04)) drop-shadow(0 4px 3px rgba(0, 0, 0, 0.1));
   transition: color 0.3s ease;
 }
-.ae-hero__name:hover { color: rgba(255, 255, 255, 0.8); }
+.ae-hero__name:hover { color: rgba(18, 18, 17, 0.75); }
 
-/* header sits on the dark hero until you scroll past it */
-.ae-header.is-over-hero { color: #fff; }
-.ae-header.is-over-hero .ae-clock { color: rgba(255, 255, 255, 0.65); }
+/* the hero photo is light, so the header keeps dark text over it */
+.ae-header.is-over-hero { color: var(--ink); }
+.ae-header.is-over-hero .ae-clock { color: var(--mute); }
 
 /* marker highlight, used on the contact email */
 .ae-marker {

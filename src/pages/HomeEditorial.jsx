@@ -13,7 +13,7 @@ import "./home-editorial.css";
 const BLOG_URL = "https://medium.com/@alfieaiproductdesign";
 const EMAIL = "alfie@imalfie.com";
 // Same photo the live homepage hero uses.
-const HERO_IMAGE = "https://media.base44.com/images/public/6974e154f708f4918a2b8d02/ef48a5e97_uuidF718ABC3-FB11-4E3A-B13F-479A507CD62Bcode001library1type1mode1loctruecaptrue.jpeg";
+const HERO_IMAGE = "/images/hero-float.jpg";
 
 const NAV = [
   { label: "work", to: createPageUrl("CaseStudies") },
