@@ -217,6 +217,10 @@ export function Header() {
 // Hero carried over from the current alfiealfie.com homepage: a blurred photo,
 // a square lens that follows the cursor and shows it sharp, and the name set
 // large at the bottom. Hovering the name turns the lens into a smaller circle.
+// Half the lens width in px: the square inside the hero, the circle over the name.
+const LENS_SQUARE = 117;
+const LENS_ROUND = 65;
+
 function Hero() {
   const heroRef = useRef(null);
   const sharpRef = useRef(null);
@@ -242,7 +246,7 @@ function Hero() {
     };
     const loop = () => {
       const t = target.current;
-      const goal = t.inside ? (t.onName ? 100 : 180) : 0;
+      const goal = t.inside ? (t.onName ? LENS_ROUND : LENS_SQUARE) : 0;
       const k = reduce ? 1 : 0.22;
       const kr = reduce ? 1 : 0.15;
       x += (t.x - x) * k;
@@ -258,29 +262,47 @@ function Hero() {
     };
     const kick = () => { if (!raf) raf = requestAnimationFrame(loop); };
     kickRef.current = kick;
-    const local = (e) => {
+    // The lens lives only in the hero. The pointer is tracked on the window and
+    // checked against the hero on every move and scroll, so the lens hides the
+    // moment the pointer is over the header, past the hero, or off the page,
+    // even when the page scrolls under a still mouse.
+    let cx = -1, cy = -1, hasPointer = false;
+    const update = () => {
       const r = hero.getBoundingClientRect();
-      target.current.x = e.clientX - r.left;
-      target.current.y = e.clientY - r.top;
-    };
-    const onMove = (e) => { local(e); kick(); };
-    const onEnter = (e) => {
-      local(e);
-      if (size < 1) { x = rx = target.current.x; y = ry = target.current.y; }
-      target.current.inside = true;
-      setInside(true);
+      const t = target.current;
+      t.x = cx - r.left;
+      t.y = cy - r.top;
+      let now = hasPointer && cx >= r.left && cx <= r.right && cy >= r.top && cy <= r.bottom;
+      if (now) {
+        const el = document.elementFromPoint(cx, cy);
+        now = Boolean(el && hero.contains(el));
+      }
+      if (now && !t.inside && size < 1) { x = rx = t.x; y = ry = t.y; }
+      if (now !== t.inside) {
+        t.inside = now;
+        setInside(now);
+        if (!now && t.onName) { t.onName = false; setOnName(false); }
+      }
       kick();
     };
-    const onLeave = () => { target.current.inside = false; setInside(false); kick(); };
+    const onMove = (e) => {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      cx = e.clientX;
+      cy = e.clientY;
+      hasPointer = true;
+      update();
+    };
+    const onScroll = () => { if (hasPointer) update(); };
+    const onOut = (e) => { if (!e.relatedTarget) { hasPointer = false; update(); } };
 
-    hero.addEventListener("mousemove", onMove);
-    hero.addEventListener("mouseenter", onEnter);
-    hero.addEventListener("mouseleave", onLeave);
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("mouseout", onOut);
     draw();
     return () => {
-      hero.removeEventListener("mousemove", onMove);
-      hero.removeEventListener("mouseenter", onEnter);
-      hero.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("mouseout", onOut);
       cancelAnimationFrame(raf);
     };
   }, []);
