@@ -323,7 +323,11 @@ function Hero() {
       aria-labelledby="ae-hero-title"
     >
       <div className={`${photoClass} ae-hero__photo--blur`} style={photo} aria-hidden="true" />
-      <div className={`${photoClass} ae-hero__photo--sharp`} style={photo} ref={sharpRef} aria-hidden="true" />
+      {/* The clip sits on a wrapper with no transform, so the sharp square
+          lines up exactly with the outline wherever the cursor is. */}
+      <div className="ae-hero__lens" ref={sharpRef} aria-hidden="true">
+        <div className={photoClass} style={photo} />
+      </div>
       <div
         ref={ringRef}
         className={`ae-hero__ring ${inside ? "is-on" : ""} ${onName ? "is-round" : ""}`}

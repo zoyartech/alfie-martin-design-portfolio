@@ -159,7 +159,7 @@
   pointer-events: none;
   background: linear-gradient(to bottom, rgba(243, 240, 232, 0), var(--paper));
 }
-.ae-hero__photo--sharp { clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
+.ae-hero__lens { position: absolute; inset: 0; overflow: hidden; clip-path: polygon(0 0, 0 0, 0 0, 0 0); }
 /* stand-in texture when the photo is not available (preview page only) */
 .ae-hero__photo.is-placeholder {
   background:
