@@ -1,0 +1,62 @@
+/* Press page: thumbnails of coverage on the Works page canvas. */
+
+.ap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px);
+  row-gap: clamp(64px, 10vh, 120px);
+}
+.ap-entry { min-width: 0; }
+
+.ap-card { display: block; color: var(--ink); }
+
+/* the screenshot is cropped from the top, so the headline always shows */
+.ap-thumb {
+  display: block;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: var(--skel);
+}
+.ap-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.9s var(--ease);
+}
+.ap-card:hover .ap-thumb img, .ap-card:focus-visible .ap-thumb img { transform: scale(1.03); }
+
+.ap-line {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: baseline;
+  column-gap: 14px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+}
+.ap-outlet {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
+.ap-title { min-width: 0; }
+.ap-year { color: var(--mute); font-variant-numeric: tabular-nums; }
+.ap-arrow { color: var(--mute); transition: transform 0.3s var(--ease), color 0.3s ease; }
+.ap-card:hover .ap-arrow, .ap-card:focus-visible .ap-arrow { color: var(--ink); transform: translate(2px, -2px); }
+
+@media (max-width: 900px) {
+  .ap-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ap-list { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ap-thumb img, .ap-arrow { transition: none; }
+}

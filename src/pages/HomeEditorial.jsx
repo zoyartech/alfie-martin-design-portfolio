@@ -20,6 +20,7 @@ const NAV = [
   { label: "works", to: createPageUrl("Works") },
   { label: "about", to: createPageUrl("About") },
   { label: "writing", href: BLOG_URL },
+  { label: "press", to: createPageUrl("Press") },
   { label: "contact", to: createPageUrl("Contact") },
 ];
 
