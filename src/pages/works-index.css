@@ -38,7 +38,30 @@
 .aw-entry--drop-lg { margin-top: clamp(120px, 24vh, 320px); }
 
 /* a plate is the picture alone, in its own proportions: no frame, no fill */
-.aw-plate { display: block; width: 100%; height: auto; }
+.aw-media { display: block; width: 100%; height: auto; object-fit: cover; background: var(--skel); }
+
+/* project groups */
+.aw-group { display: grid; gap: clamp(10px, 1.2vw, 18px); }
+.aw-row { display: flex; gap: clamp(10px, 1.2vw, 18px); align-items: flex-start; }
+.aw-row__cell { min-width: 0; }
+
+/* animations: small square tiles, the first one a 2 by 2 cell */
+.aw-group--tiles {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: auto;
+  align-items: start;
+}
+.aw-tile { margin: 0; min-width: 0; }
+.aw-tile .aw-media { aspect-ratio: 1 / 1 !important; background: #1a1a1a; }
+.aw-tile--lead { grid-column: span 2; grid-row: span 2; align-self: stretch; display: flex; flex-direction: column; }
+.aw-tile--lead .aw-media { aspect-ratio: auto !important; flex: 1 1 auto; min-height: 0; height: 0; object-fit: contain; background: #000; }
+.aw-tile__name {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--mute);
+}
 
 /* ---------- colophon ---------- */
 .aw-colophon { margin-top: 14px; }
@@ -120,8 +143,12 @@
 /* ---------- small screens: one column, stagger kept with indents ---------- */
 @media (max-width: 760px) {
   .aw-list { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 72px; }
-  .aw-entry, .aw-entry--drop-md, .aw-entry--drop-lg { grid-column: 1 / span 5; margin-top: 0; }
-  .aw-entry:nth-child(even) { grid-column: 2 / span 5; }
+  .aw-entry, .aw-entry--drop-md, .aw-entry--drop-lg { grid-column: 1 / -1; margin-top: 0; }
+  .aw-row { flex-wrap: wrap; }
+  .aw-row__cell { flex: 1 1 40% !important; }
+  .aw-group--tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .aw-tile--lead { grid-column: 1 / -1; grid-row: auto; }
+  .aw-tile--lead .aw-media { height: auto; aspect-ratio: 540 / 676 !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {
