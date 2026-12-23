@@ -69,8 +69,8 @@ const WORKS = [
     ],
   },
   {
-    title: "illustration",
-    medium: "illustration",
+    title: "illustrations",
+    medium: "drawing",
     layout: "row",
     col: 1, span: 8,
     pieces: [
