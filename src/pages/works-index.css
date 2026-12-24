@@ -52,6 +52,8 @@
   align-items: start;
 }
 .aw-tile { margin: 0; min-width: 0; }
+/* the loops are for looking at only: no click, no fullscreen, no enlarging */
+.aw-page video.aw-media { pointer-events: none; -webkit-user-select: none; user-select: none; }
 .aw-tile .aw-media { aspect-ratio: 1 / 1 !important; background: #1a1a1a; }
 .aw-tile--lead { grid-column: span 2; grid-row: span 2; align-self: stretch; display: flex; flex-direction: column; }
 .aw-tile--lead .aw-media { aspect-ratio: auto !important; flex: 1 1 auto; min-height: 0; height: 0; object-fit: contain; background: #000; }

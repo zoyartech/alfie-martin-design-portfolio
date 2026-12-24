@@ -141,7 +141,12 @@ function Video({ piece, className = "" }) {
       muted
       loop
       playsInline
+      disablePictureInPicture
+      disableRemotePlayback
+      controlsList="nofullscreen nodownload noplaybackrate noremoteplayback"
       preload="none"
+      tabIndex={-1}
+      onContextMenu={(e) => e.preventDefault()}
       aria-label={piece.alt}
       style={{ aspectRatio: String(piece.ratio) }}
     />
