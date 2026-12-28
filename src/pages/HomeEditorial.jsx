@@ -16,7 +16,6 @@ const EMAIL = "alfie@imalfie.com";
 const HERO_IMAGE = "/images/hero-float.jpg";
 
 const NAV = [
-  { label: "work", to: createPageUrl("CaseStudies") },
   { label: "works", to: createPageUrl("Works") },
   { label: "about", to: createPageUrl("About") },
   { label: "writing", href: BLOG_URL },
@@ -146,7 +145,6 @@ export function Reveal({ as: Tag = "div", className = "", delay = 0, children, .
 }
 
 export function Header() {
-  const time = useNycTime();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [overHero, setOverHero] = useState(true);
@@ -187,7 +185,6 @@ export function Header() {
     <>
       <header className={`ae-header ${overHero && !open ? "is-over-hero" : scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""}`}>
         <Link to={createPageUrl("Home")} className="ae-wordmark">alfie martin</Link>
-        <span className="ae-clock" aria-label="Local time in New York">new york {time}</span>
         <nav className="ae-nav" aria-label="Main">
           {NAV.map((item) => navItem(item, "ae-nav__link"))}
         </nav>
@@ -209,7 +206,6 @@ export function Header() {
             </div>
           ))}
         </nav>
-        <span className="ae-menu__foot">new york {time}</span>
       </div>
     </>
   );
