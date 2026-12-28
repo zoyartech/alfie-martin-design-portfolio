@@ -26,7 +26,8 @@ const vid = (base, w, h, alt, dir = IMG) => ({
   ratio: w / h,
   alt,
 });
-const anim = (base, title) => ({ ...vid(base, 128, 128, title, ANIM), title });
+// The small loops are 128px originals, upscaled to 512px with sharpening.
+const anim = (base, title) => ({ ...vid(base, 512, 512, title, ANIM), title });
 
 const WORKS = [
   {
@@ -83,12 +84,6 @@ const WORKS = [
     medium: "poster",
     col: 10, span: 3, drop: "lg",
     pieces: [img("no96-poster.jpg", 1024, 1022, "No. 96 Join The Club poster")],
-  },
-  {
-    title: "still life with shapes",
-    medium: "3d",
-    col: 3, span: 6,
-    pieces: [img("shapes.jpg", 736, 552, "still life of floating 3D shapes")],
   },
   {
     title: "animations",

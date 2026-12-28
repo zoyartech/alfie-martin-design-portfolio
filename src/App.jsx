@@ -4,7 +4,6 @@ import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
 import { ThemeProvider } from 'next-themes';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
@@ -63,7 +62,6 @@ import VoiceSimulation from './pages/VoiceSimulation';
 import Veil from './pages/Veil';
 import FluidUI from './pages/FluidUI';
 import DesignSystem from './pages/DesignSystem';
-import SplashScreen from './components/SplashScreen';
 import ConversationCraft from './pages/ConversationCraft';
 import DesignSystemPlayground from './pages/DesignSystemPlayground';
 import DeveloperHandoff from './pages/DeveloperHandoff';
@@ -220,20 +218,10 @@ const AuthenticatedApp = () => {
 };
 
 function App() {
-  const [showSplash, setShowSplash] = useState(() => {
-    return !sessionStorage.getItem('splashShown');
-  });
-
   return (
     <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <AuthProvider>
         <QueryClientProvider client={queryClientInstance}>
-        {showSplash && (
-          <SplashScreen onComplete={() => {
-            sessionStorage.setItem('splashShown', 'true');
-            setShowSplash(false);
-          }} />
-        )}
         <Router>
           <NavigationTracker />
           <AuthenticatedApp />
