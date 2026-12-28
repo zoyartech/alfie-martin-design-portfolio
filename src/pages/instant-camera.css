@@ -1,0 +1,32 @@
+/* Instant camera: the print slides out, develops, holds, then resets. One loop is 8s. */
+
+.ic { margin: 0; width: 100%; max-width: 520px; }
+.ic svg { display: block; width: 100%; height: auto; }
+
+.ic-print {
+  transform: translateY(-300px);
+  animation: ic-eject 8s cubic-bezier(0.45, 0, 0.2, 1) infinite;
+}
+.ic-photo {
+  opacity: 0;
+  animation: ic-develop 8s ease-in-out infinite;
+}
+
+@keyframes ic-eject {
+  0%, 10%   { transform: translateY(-300px); opacity: 1; }
+  38%       { transform: translateY(0); opacity: 1; }
+  88%       { transform: translateY(0); opacity: 1; }
+  96%       { transform: translateY(0); opacity: 0; }
+  100%      { transform: translateY(-300px); opacity: 0; }
+}
+
+@keyframes ic-develop {
+  0%, 40%   { opacity: 0; filter: saturate(0.2) brightness(1.4); }
+  72%       { opacity: 1; filter: saturate(1) brightness(1); }
+  100%      { opacity: 1; filter: saturate(1) brightness(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-print { animation: none; transform: none; }
+  .ic-photo { animation: none; opacity: 1; }
+}

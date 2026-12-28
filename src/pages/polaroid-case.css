@@ -39,6 +39,14 @@
 
 .aw-title.pc-title { margin-bottom: clamp(32px, 5vh, 56px); }
 
+.pc-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+.pc-hero .ic { justify-self: end; margin-bottom: clamp(56px, 9vh, 110px); }
+
 .pc-lede {
   max-width: 36ch;
   margin: 0 0 32px;
@@ -208,7 +216,8 @@
   .pc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .pc-stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .pc-context { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
-  .pc-two, .pc-collab, .pc-pair { grid-template-columns: 1fr; }
+  .pc-two, .pc-collab, .pc-pair, .pc-hero { grid-template-columns: 1fr; }
+  .pc-hero .ic { justify-self: start; }
   .pc-boards { grid-template-columns: 1fr; }
   .pc-figure--storyboard { width: 100%; }
   .pc-cards { grid-template-columns: 1fr; }

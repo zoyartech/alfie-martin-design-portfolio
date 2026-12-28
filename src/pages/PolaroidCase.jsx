@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Header, Reveal, useNycTime } from "./HomeEditorial";
+import InstantCamera from "./InstantCamera";
 import "./works-index.css";
 import "./polaroid-case.css";
 
@@ -127,7 +128,9 @@ export default function PolaroidCase() {
       <main className="aw-main">
         <Link to={createPageUrl("CaseStudies")} className="pc-back">&larr; case studies</Link>
 
-        {/* hero */}
+        {/* hero: words on the left, the camera on the right */}
+        <div className="pc-hero">
+        <div>
         <span className="pc-label">growth design · brand strategy · case study</span>
         <h1 className="aw-title pc-title">polaroid<br /><em>reimagined.</em></h1>
         <p className="pc-lede">
@@ -137,6 +140,9 @@ export default function PolaroidCase() {
         <ul className="pc-tags">
           {TAGS.map((t) => <li key={t}>{t}</li>)}
         </ul>
+        </div>
+        <InstantCamera photo={P + "camera-print.jpg"} alt="an instant camera printing a photo" />
+        </div>
 
         <Figure src="app-store-screens.jpg" alt="Polaroid app store screens" className="pc-figure--wide" />
 
