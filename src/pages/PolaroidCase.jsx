@@ -146,7 +146,7 @@ export default function PolaroidCase() {
         </div>
 
         <span className="pc-label">early storyboard concept drawing</span>
-        <Figure src="storyboard.jpg" alt="early storyboard concept drawing, four panels" />
+        <Figure src="storyboard.jpg" alt="early storyboard concept drawing, four panels" className="pc-figure--storyboard" />
 
         <span className="pc-label">watch with sound on</span>
         <Reveal className="pc-video">
