@@ -12,6 +12,8 @@ import "./visuals-index.css";
 */
 
 const V = "/images/visuals/";
+const HERO_VIDEO = V + "strut-dance.mp4";
+const HERO_POSTER = V + "strut-dance-poster.jpg";
 
 const VISUALS = [
   { src: V + "wexley-relax-chaise.jpg", ratio: 768 / 1024, alt: 'Wexley House "relax" poster, woman on a chaise' },
@@ -105,7 +107,25 @@ export default function VisualsIndex() {
   return (
     <div className="ae-home aw-page" id="top">
       <Header />
-      <main className="aw-main">
+      <div className="av-hero">
+        <video
+          className="av-hero__video"
+          src={HERO_VIDEO}
+          poster={HERO_POSTER}
+          autoPlay
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          controlsList="nofullscreen nodownload noplaybackrate noremoteplayback"
+          preload="auto"
+          tabIndex={-1}
+          aria-hidden="true"
+          onContextMenu={(e) => e.preventDefault()}
+        />
+      </div>
+      <main className="aw-main av-main">
         <h1 className="aw-title">visuals</h1>
         <ul className="av-grid">
           {VISUALS.map((item, i) => (

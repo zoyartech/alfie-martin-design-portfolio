@@ -1,4 +1,21 @@
-/* Visuals page: a masonry of plates that open large on click. */
+/* Visuals page: a full-bleed video hero, then a masonry of plates that open large on click. */
+
+.av-hero {
+  width: 100%;
+  aspect-ratio: 1920 / 992;
+  max-height: 88vh;
+  overflow: hidden;
+  background: #e8553a;
+}
+.av-hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+.aw-main.av-main { padding-top: clamp(40px, 6vh, 72px); }
 
 .av-grid {
   list-style: none;
