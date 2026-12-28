@@ -8,16 +8,28 @@ import "./visuals-index.css";
   Art Direction page. A grid of plates; clicking one opens it large, with
   arrows and keys to step through the set.
 
-  src is empty until Alfie's images arrive: an empty src shows a placeholder.
+  Images are in the order Alfie sent them. An empty src shows a placeholder.
 */
 
+const V = "/images/visuals/";
+
 const VISUALS = [
-  { src: "", ratio: 4 / 5, alt: "art direction 1" },
-  { src: "", ratio: 3 / 2, alt: "art direction 2" },
-  { src: "", ratio: 1, alt: "art direction 3" },
-  { src: "", ratio: 4 / 5, alt: "art direction 4" },
-  { src: "", ratio: 3 / 2, alt: "art direction 5" },
-  { src: "", ratio: 4 / 5, alt: "art direction 6" },
+  { src: V + "wexley-relax-chaise.jpg", ratio: 768 / 1024, alt: 'Wexley House "relax" poster, woman on a chaise' },
+  { src: V + "yellow-jacket-photo.jpg", ratio: 620 / 1024, alt: "yellow quilted jacket, product photo" },
+  { src: V + "october-media-logo.jpg", ratio: 500 / 500, alt: "October Media logo" },
+  { src: V + "bad-nymph-banner.jpg", ratio: 1024 / 576, alt: "Bad Nymph campaign banner" },
+  { src: V + "mansplaining-comic.jpg", ratio: 823 / 1024, alt: "comic panel illustration" },
+  { src: V + "october-media-stickers.jpg", ratio: 500 / 500, alt: "October Media sticker set" },
+  { src: V + "after-hours-skincare.jpg", ratio: 1024 / 768, alt: "After Hours skincare flat lay" },
+  { src: V + "wexley-call-wex.jpg", ratio: 1024 / 768, alt: 'Wexley House "call wex" campaign' },
+  { src: V + "wexley-relax-lips.jpg", ratio: 768 / 1024, alt: 'Wexley House "relax, call Wexley" poster' },
+  { src: V + "shoes-line-drawing.jpg", ratio: 1024 / 993, alt: "line drawing of bow loafers" },
+  { src: V + "after-hours-bottles.jpg", ratio: 1024 / 768, alt: "After Hours bottles" },
+  { src: V + "after-hours-anthurium.jpg", ratio: 1024 / 764, alt: "After Hours collage with anthurium" },
+  { src: V + "yellow-jacket-sketch.jpg", ratio: 620 / 1024, alt: "yellow jacket design sketch" },
+  { src: V + "mercedes-istanbul.jpg", ratio: 533 / 1024, alt: "Mercedes-Benz Istanbul illustrated campaign" },
+  { src: V + "ego-mobile-ad.jpg", ratio: 576 / 1024, alt: "ego mobile ad" },
+  { src: V + "wexley-scribble.jpg", ratio: 768 / 1024, alt: "Wexley House scribble poster" },
 ];
 
 function Plate({ item }) {
