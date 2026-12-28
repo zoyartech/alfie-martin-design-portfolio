@@ -125,7 +125,11 @@ export default function PolaroidCase() {
   return (
     <div className="ae-home aw-page pc-page" id="top">
       <Header />
-      <main className="aw-main">
+      {/* hero: the camera, large, on a full-width yellow band */}
+      <div className="pc-camera-hero">
+        <InstantCamera photo={P + "camera-print.jpg"} alt="an instant camera printing a photo" />
+      </div>
+      <main className="aw-main pc-main">
         <Link to={createPageUrl("CaseStudies")} className="pc-back">&larr; case studies</Link>
 
         {/* hero: words on the left, the camera on the right */}
@@ -141,7 +145,6 @@ export default function PolaroidCase() {
           {TAGS.map((t) => <li key={t}>{t}</li>)}
         </ul>
         </div>
-        <InstantCamera photo={P + "camera-print.jpg"} alt="an instant camera printing a photo" />
         </div>
 
         <Figure src="app-store-screens.jpg" alt="Polaroid app store screens" className="pc-figure--wide" />

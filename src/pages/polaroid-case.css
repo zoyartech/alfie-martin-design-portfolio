@@ -39,13 +39,19 @@
 
 .aw-title.pc-title { margin-bottom: clamp(32px, 5vh, 56px); }
 
-.pc-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 5vw, 80px);
-  align-items: start;
+/* camera hero: full-width yellow band, the same yellow as the drawing */
+.pc-camera-hero {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 100vh;
+  padding-top: 72px;
+  background: #f6c400;
+  overflow: hidden;
 }
-.pc-hero .ic { justify-self: end; margin-bottom: clamp(56px, 9vh, 110px); }
+.pc-camera-hero .ic { max-width: none; width: auto; height: min(calc(100vh - 72px), 980px); }
+.pc-camera-hero .ic svg { width: auto; height: 100%; }
+.aw-main.pc-main { padding-top: clamp(64px, 10vh, 120px); }
 
 .pc-lede {
   max-width: 36ch;
@@ -216,8 +222,10 @@
   .pc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 40px; }
   .pc-stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .pc-context { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
-  .pc-two, .pc-collab, .pc-pair, .pc-hero { grid-template-columns: 1fr; }
-  .pc-hero .ic { justify-self: start; }
+  .pc-two, .pc-collab, .pc-pair { grid-template-columns: 1fr; }
+  .pc-camera-hero { min-height: 0; }
+  .pc-camera-hero .ic { width: 100%; height: auto; }
+  .pc-camera-hero .ic svg { width: 100%; height: auto; }
   .pc-boards { grid-template-columns: 1fr; }
   .pc-figure--storyboard { width: 100%; }
   .pc-cards { grid-template-columns: 1fr; }
