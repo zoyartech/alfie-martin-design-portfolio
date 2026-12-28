@@ -60,3 +60,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ap-thumb img, .ap-arrow { transition: none; }
 }
+
+/* case study thumbnails show the whole cover, not a top crop */
+.ac-thumb { aspect-ratio: 1024 / 540; }
+.ac-thumb img { object-position: center; }
