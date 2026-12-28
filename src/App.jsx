@@ -12,6 +12,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import HomeEditorial from './pages/HomeEditorial';
 import WorksIndex from './pages/WorksIndex';
 import PressIndex from './pages/PressIndex';
+import VisualsIndex from './pages/VisualsIndex';
 import About from './pages/About';
 import CaseStudies from './pages/CaseStudies';
 import Writing from './pages/Writing';
@@ -79,7 +80,7 @@ const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
   const location = useLocation();
   // The editorial homepage brings its own header and footer.
-  const isEditorialHome = ['/Home', '/Works', '/Press'].includes(location.pathname);
+  const isEditorialHome = ['/Home', '/Works', '/Visuals', '/Press'].includes(location.pathname);
 
   // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
@@ -147,6 +148,7 @@ const AuthenticatedApp = () => {
         <Route path="/" element={<Navigate to="/Home" replace />} />
       <Route path="/Home" element={<HomeEditorial />} />
       <Route path="/Works" element={<WorksIndex />} />
+      <Route path="/Visuals" element={<VisualsIndex />} />
       <Route path="/Press" element={<PressIndex />} />
       <Route path="/About" element={<About />} />
       <Route path="/CaseStudies" element={<CaseStudies />} />

@@ -17,6 +17,7 @@ const HERO_IMAGE = "/images/hero-float.jpg";
 
 const NAV = [
   { label: "works", to: createPageUrl("Works") },
+  { label: "visuals", to: createPageUrl("Visuals") },
   { label: "about", to: createPageUrl("About") },
   { label: "press", to: createPageUrl("Press") },
   { label: "contact", to: createPageUrl("Contact") },
@@ -570,7 +571,7 @@ function Visuals() {
       <SectionHead
         index="04"
         label="visuals"
-        link={<Link to={createPageUrl("MultiMedia")} className="ae-textlink">see all visuals &rarr;</Link>}
+        link={<Link to={createPageUrl("Visuals")} className="ae-textlink">see all visuals &rarr;</Link>}
       />
       <div className="ae-visuals__grid">
         {VISUALS.map((v, i) => (
