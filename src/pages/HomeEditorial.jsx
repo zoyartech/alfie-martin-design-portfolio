@@ -454,7 +454,7 @@ function About() {
           <Media ratio={4 / 5} label="Portrait placeholder" />
         </div>
         <div>
-          <ScrollText text="i came up through campaign art direction, then moved into product, brand and ai. i design for the failure path first, then make it beautiful. most of my work lives where the image and the system meet." />
+          <ScrollText text="artist, illustrator, internet anthropologist. i've spent my life trying to understand people, and that's where my brand and identity work starts." />
           <Reveal className="ae-fields" delay={100}>
             {["product design", "ai", "brand identity", "art direction", "illustration"].map((f, i) => (
               <span key={f}>{f}{i < 4 ? <i aria-hidden="true">/</i> : null}</span>
