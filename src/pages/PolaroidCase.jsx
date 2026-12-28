@@ -61,6 +61,14 @@ const COLLAB_CARDS = [
   { label: "strategic outcome", title: "Repositioned in the Cultural Conversation", body: "The collaborations moved Polaroid from the nostalgia shelf into the contemporary cultural marketplace where its strongest potential buyers already lived.", dark: true },
 ];
 
+// The four research and results boards sit together, small and in one shape.
+const BOARDS = [
+  { src: "swot.jpg", alt: "Polaroid SWOT analysis" },
+  { src: "engagement-metrics.jpg", alt: "Polaroid engagement metrics" },
+  { src: "instagram-engagement.jpg", alt: "how we increased social media engagement on Instagram" },
+  { src: "engagement-rates.jpg", alt: "Polaroid engagement rates and film guide" },
+];
+
 const DISCIPLINES = [
   "Brand Identity Design",
   "Growth Strategy & Campaign Architecture",
@@ -229,11 +237,14 @@ export default function PolaroidCase() {
           <div className="pc-copy pc-copy--wide">
             <p>The contests served a dual purpose: they drove film sales directly, and they generated an enormous volume of authentic, community-created brand content that populated our feed and kept the emotional register of the account exactly where I wanted it alive, specific, and physical.</p>
           </div>
-          <Figure src="instagram-engagement.jpg" alt="how we increased social media engagement on Instagram" />
-          <div className="pc-pair">
-            <Figure src="engagement-metrics.jpg" alt="Polaroid engagement metrics" />
-            <Figure src="engagement-rates.jpg" alt="Polaroid engagement rates and film guide" />
-          </div>
+          <span className="pc-label">research &amp; results</span>
+          <Reveal className="pc-boards">
+            {BOARDS.map((b) => (
+              <figure key={b.src} className="pc-board">
+                <img src={P + b.src} alt={b.alt} loading="lazy" />
+              </figure>
+            ))}
+          </Reveal>
         </Section>
 
         <Section label="04 collaborations" title={<>partnerships that <em>meant something.</em></>}>
@@ -256,10 +267,6 @@ export default function PolaroidCase() {
           </div>
           <Cards items={COLLAB_CARDS} />
           <Figure src="pool-polaroid.jpg" alt="Polaroid print of a pool at night" className="pc-figure--narrow" />
-        </Section>
-
-        <Section label="research">
-          <Figure src="swot.jpg" alt="Polaroid SWOT analysis" />
         </Section>
 
         <Section label="reflection">
