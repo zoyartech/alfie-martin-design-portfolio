@@ -7,13 +7,16 @@
 }
 .aw-page.pc-page .ae-header.is-scrolled { background: rgba(255, 255, 255, 0.94); }
 
-/* research and results: four boards, two columns by two rows, one shape, each about 590px wide */
+/* research and results: four boards in one shape, each about 1000px wide
+   (70% larger than the 590px two-by-two). Two columns only fit on very wide
+   screens, so they sit two by two there and one per row elsewhere. */
 .pc-boards {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 20px);
-  max-width: 1200px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 1000px), 1fr));
+  gap: clamp(16px, 2vw, 28px);
+  max-width: 2028px;
 }
+.pc-board { width: 100%; max-width: 1000px; }
 .pc-board { margin: 0; aspect-ratio: 16 / 10; background: #ffffff; border: 1px solid var(--line); }
 .pc-board img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
@@ -226,7 +229,6 @@
   .pc-camera-hero { min-height: 0; }
   .pc-camera-hero .ic { width: 100%; height: auto; }
   .pc-camera-hero .ic svg { width: 100%; height: auto; }
-  .pc-boards { grid-template-columns: 1fr; }
   .pc-figure--storyboard { width: 100%; }
   .pc-cards { grid-template-columns: 1fr; }
   .pc-card { border-left: 0; border-top: 1px solid var(--ink); }
