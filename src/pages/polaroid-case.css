@@ -7,10 +7,10 @@
 }
 .aw-page.pc-page .ae-header.is-scrolled { background: rgba(255, 255, 255, 0.94); }
 
-/* research and results: four boards in one row, one shape */
+/* research and results: four boards, two columns by two rows, one shape, each about 590px wide */
 .pc-boards {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 1.4vw, 20px);
   max-width: 1200px;
 }
@@ -209,7 +209,7 @@
   .pc-stat:nth-child(3) { border-left: 0; padding-left: 0; }
   .pc-context { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
   .pc-two, .pc-collab, .pc-pair { grid-template-columns: 1fr; }
-  .pc-boards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pc-boards { grid-template-columns: 1fr; }
   .pc-figure--storyboard { width: 100%; }
   .pc-cards { grid-template-columns: 1fr; }
   .pc-card { border-left: 0; border-top: 1px solid var(--ink); }
